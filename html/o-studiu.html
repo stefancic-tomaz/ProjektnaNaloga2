@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kako je nastal šolski projekt WernerBros Studio.">
+  <title>O studiu | WernerBros Studio</title>
+  <link rel="icon" href="../slike/wernerbros.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../slike/wernerbros.svg" width="45" height="44" alt="">
+        WernerBros Studio
+      </a>
+      <nav aria-label="Glavna navigacija">
+        <a href="../index.html">Domov</a>
+        <a href="filmi.html">Filmi</a>
+        <a href="izberi-film.html">Izberi film</a>
+        <a href="o-studiu.html" aria-current="page">O studiu</a>
+        <a href="izris-znaka.html">O logotipu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page" id="vsebina" tabindex="-1">
+    <header class="page-heading">
+      <h1>O studiu</h1>
+      <p>WernerBros je izmišljeni filmski studio za moj šolski projekt. Naloga je bila izdelati znak za izbrano podjetje in ga prikazati na spletni strani.</p>
+    </header>
+
+    <section class="studio-intro" aria-labelledby="znak">
+      <div class="studio-copy">
+        <h2 id="znak">Ščit s črkama W in B</h2>
+        <p>Znak sem sestavil iz šestih poti v GIMPu. Potem sem koordinate uporabil v HTML-ju in JavaScriptu, da se isti znak izriše na dva načina.</p>
+        <a class="button" href="izris-znaka.html">Kako je nastal logotip</a>
+      </div>
+      <figure class="studio-mark">
+        <img src="../slike/wernerbros.svg" width="405" height="396" alt="Moder ščit z zlatima črkama W in B">
+      </figure>
+    </section>
+
+    <section class="studio-note" aria-labelledby="o-izboru">
+      <h2 id="o-izboru">Izberi film za večer</h2>
+      <p>Za filmski izbor sem dodal preprost predlagalnik. Izbereš žanr ali vpišeš, koliko časa imaš, stran pa predlaga enega od filmov v izboru.</p>
+      <a class="text-link" href="izberi-film.html">Preizkusi izbiro filma</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-mark" href="../index.html" aria-label="WernerBros Studio, domov">
+        <img src="../slike/wernerbros.svg" width="31" height="30" alt="">
+      </a>
+      <p>WernerBros Studio <span>·</span> Šolski projekt</p>
+    </div>
+  </footer>
+
+  <p class="toast" role="status" id="studio-status"></p>
+</body>
+</html>

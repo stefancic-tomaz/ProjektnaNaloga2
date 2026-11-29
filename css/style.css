@@ -1,0 +1,661 @@
+/* Barve, uporabljene na več straneh */
+:root {
+  --paper: #f5f1e8;
+  --ink: #172238;
+  --muted: #555c68;
+  --line: #d7cfc1;
+  --field-border: #80786c;
+  --surface: #eae4d9;
+  --accent: #754820;
+  --nav: #182338;
+  --nav-text: #f5f1e8;
+  --gold: #e5bd78;
+}
+
+/* Osnovni slogi */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+img, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+h1, h2 {
+  font-family: Georgia, serif;
+  line-height: 1.09;
+  letter-spacing: -.025em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+main { flex: 1; }
+
+/* Gumbi */
+.button.button-secondary {
+  border-color: var(--field-border);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.button-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: 2.75rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--nav);
+  border-radius: .2rem;
+  background: var(--nav);
+  color: var(--nav-text);
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.button:hover,
+.button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* Širina vsebine in povezava za preskok menija */
+.wrap {
+  width: min(calc(100% - 3rem), 72rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: 1rem;
+  padding: .5rem .8rem;
+  background: var(--paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+/* Glava in meni */
+.site-header {
+  background: var(--nav);
+  color: var(--nav-text);
+  border-bottom: 1px solid #46536a;
+}
+
+.header-inner {
+  display: flex;
+  min-height: 4.35rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img { flex: 0 0 auto; }
+
+nav { display: flex; flex-wrap: wrap; gap: .15rem clamp(.65rem, 2.2vw, 1.7rem); }
+
+nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: .35rem 0;
+  color: var(--nav-text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav a[aria-current],
+nav a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+.site-header :focus-visible,
+.hero :focus-visible { outline-color: var(--gold); }
+
+/* Naslovi podstrani */
+.page {
+  padding-block: clamp(2rem, 5.5vw, 4.75rem);
+}
+
+.page-heading {
+  padding-bottom: 1.4rem;
+  margin-bottom: clamp(1.4rem, 3.5vw, 2.35rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1 {
+  font-size: clamp(2.55rem, 5.7vw, 4.5rem);
+  font-weight: 400;
+}
+
+.page-heading p {
+  max-width: 62ch;
+  margin-top: .65rem;
+  color: var(--muted);
+}
+
+/* Naslovnica in filmske kartice */
+.hero {
+  background: var(--nav);
+  color: var(--nav-text);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.8rem, 4vw, 3.6rem);
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.65rem, 5.7vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.hero p {
+  max-width: 34ch;
+  margin-block: 1rem 1.35rem;
+  color: #e1e6ee;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1.25rem;
+}
+
+.hero .hero-button {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #1d1a15;
+}
+
+.hero .hero-button:hover { background: #f4d39d; }
+
+.hero-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  text-underline-offset: .2em;
+}
+
+.hero-link:hover { color: var(--gold); }
+
+.hero-photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #222c3c;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.home-films { padding-block: clamp(2rem, 5.5vw, 4rem); }
+
+.home-films > h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.95rem, 4vw, 3rem);
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.film-preview {
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.film-image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.film-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.film-preview:hover img,
+.film-preview:focus-visible img { transform: scale(1.035); }
+
+.batman { object-position: 50% 15%; }
+.fight-club { object-position: 50% 32%; }
+
+.film-meta {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.film-preview .film-meta {
+  display: block;
+  margin-top: .65rem;
+}
+
+.film-title {
+  margin-top: .2rem;
+  font-family: Georgia, serif;
+  font-size: clamp(1.35rem, 2.55vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.film-preview:hover .film-title,
+.film-preview:focus-visible .film-title {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+/* Opisi filmov */
+.film-entry,
+.studio-intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.film-entry {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  scroll-margin-top: 1.25rem;
+}
+
+.film-entry + .film-entry {
+  margin-top: clamp(1.75rem, 5vw, 3.2rem);
+  padding-top: clamp(1.75rem, 5vw, 3.2rem);
+  border-top: 1px solid var(--line);
+}
+
+.film-entry .film-image { aspect-ratio: 16 / 10; }
+
+.film-entry h2,
+.studio-intro h2,
+.studio-note h2 {
+  margin-block: .25rem .7rem;
+  font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+}
+
+.film-entry:target h2 { color: var(--accent); }
+
+.film-description > p:not(.film-meta),
+.studio-copy p,
+.studio-note p {
+  max-width: 62ch;
+  margin-bottom: .75rem;
+  color: var(--muted);
+}
+
+.film-description .film-director { font-size: .9rem; }
+
+.text-link {
+  display: inline-block;
+  padding-block: .25rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 650;
+  text-underline-offset: .23em;
+}
+
+.text-link:hover { color: var(--ink); }
+
+/* O studiu */
+.studio-intro { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+
+.studio-copy .button { margin-top: .35rem; }
+
+.studio-mark {
+  display: grid;
+  min-height: 15rem;
+  margin: 0;
+  padding: 1rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.studio-mark img { width: min(75%, 15rem); }
+
+.studio-note {
+  margin-top: clamp(1.65rem, 5vw, 3rem);
+  padding-top: clamp(1.25rem, 4vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+/* Izbira filma */
+.film-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.picker-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.picker-field label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 650;
+}
+
+.picker-field select,
+.picker-field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--field-border);
+  border-radius: .2rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.picker-field input::placeholder { color: var(--muted); }
+
+.picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.picker-results h2 {
+  margin-bottom: .45rem;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+.picker-results > p { color: var(--muted); }
+
+.picker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker-list li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
+
+.picker-film {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: .85rem;
+  padding: .65rem 0;
+  text-decoration: none;
+}
+
+.picker-film strong {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.picker-film:hover strong,
+.picker-film:focus-visible strong {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.picker-film p {
+  margin-top: .18rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+/* Izris logotipa in primer kode */
+.logo-examples,
+.code-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.35rem, 3vw, 2rem);
+}
+
+.logo-example h2 {
+  margin-bottom: .7rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.drawing {
+  display: grid;
+  min-height: 12rem;
+  padding: .85rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.drawing-art {
+  width: min(90%, 15.5rem);
+  height: auto;
+  animation: prikaz .45s ease-out;
+}
+
+@keyframes prikaz {
+  from { opacity: .45; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-example > p,
+.canvas-controls,
+.svg-controls,
+.legend,
+.code-example > p { margin-top: .75rem; }
+
+.logo-example > p,
+.legend,
+.code-example > p { color: var(--muted); }
+
+.svg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+}
+
+.svg-controls label {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.svg-controls input[type="color"] {
+  width: 3rem;
+  height: 2.75rem;
+  padding: .2rem;
+  border: 1px solid var(--field-border);
+  border-radius: .2rem;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+
+.code-example {
+  margin-top: 2rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+}
+
+.code-example summary {
+  width: fit-content;
+  padding-block: .25rem;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+pre {
+  margin: .75rem 0 0;
+  padding: .8rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  line-height: 1.45;
+  tab-size: 2;
+}
+
+/* Noga strani */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 4rem;
+}
+
+.footer-inner p span { margin-inline: .15rem; }
+
+.photo-credit {
+  margin-left: auto;
+  text-underline-offset: .2em;
+}
+
+.photo-credit:hover { color: var(--accent); }
+
+.footer-mark {
+  display: block;
+  padding: .2rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Skriti prizor in kino način */
+.secret-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.secret-dialog[open] { animation: prikaz .23s ease-out; }
+.secret-dialog::backdrop { background: #101824bf; }
+.secret-dialog p, .secret-dialog form { margin-top: .85rem; }
+
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: .55rem .85rem;
+  border: 1px solid var(--gold);
+  background: var(--nav);
+  color: var(--nav-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+.toast.visible { opacity: 1; }
+
+.cinema-mode {
+  --paper: #161e2b;
+  --ink: #f5f1e8;
+  --muted: #c3cad6;
+  --line: #404d61;
+  --field-border: #7d8ba0;
+  --surface: #212e42;
+  --accent: #edc587;
+  --nav: #101824;
+}
+
+/* Prikaz na ozkem zaslonu */
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 2rem); }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .15rem;
+    padding-block: .55rem .25rem;
+  }
+
+  .site-header nav {
+    gap: .1rem .85rem;
+    font-size: .875rem;
+  }
+
+  .hero-inner, .films, .film-entry, .studio-intro,
+  .logo-examples, .code-columns, .film-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-photo { aspect-ratio: 16 / 9; }
+  .code-columns { gap: 0; }
+
+  .footer-inner {
+    flex-wrap: wrap;
+    padding-block: .55rem .75rem;
+  }
+
+  .photo-credit {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 2.9rem;
+  }
+}
+
+/* Manj animacij po nastavitvah brskalnika */
+@media (prefers-reduced-motion: reduce) {
+  .film-image img, .toast { transition: none; }
+  .drawing-art, .secret-dialog[open] { animation: none; }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filmski izbor in izdelava logotipa WernerBros za šolski projekt.">
+  <title>WernerBros Studio</title>
+  <link rel="icon" href="slike/wernerbros.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="slike/wernerbros.svg" width="45" height="44" alt="">
+        WernerBros Studio
+      </a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html" aria-current="page">Domov</a>
+        <a href="html/filmi.html">Filmi</a>
+        <a href="html/izberi-film.html">Izberi film</a>
+        <a href="html/o-studiu.html">O studiu</a>
+        <a href="html/izris-znaka.html">O logotipu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vsebina" tabindex="-1">
+    <section class="hero" aria-labelledby="naslov">
+      <div class="wrap hero-inner">
+        <div>
+          <h1 id="naslov">WernerBros Studio</h1>
+          <p>Trije filmi za večer. Izbereš lahko po žanru in času, ki ga imaš na voljo.</p>
+          <div class="hero-actions">
+            <a class="button hero-button" href="html/izberi-film.html">Izberi film</a>
+            <a class="hero-link" href="html/filmi.html">Vsi filmi</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="slike/kino-1440.jpg"
+            srcset="slike/kino-720.jpg 720w, slike/kino-1440.jpg 1440w"
+            sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 1200px) 52vw, 620px"
+            width="1440" height="960" fetchpriority="high" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap home-films" aria-labelledby="izbor">
+      <h2 id="izbor">Filmski izbor</h2>
+      <div class="films">
+        <a class="film-preview" href="html/filmi.html#the-dark-knight">
+          <div class="film-image">
+            <img class="batman" src="slike/batman.jpg" width="528" height="704"
+              alt="" loading="lazy">
+          </div>
+          <span class="film-meta">2008 · Akcijski triler</span>
+          <h3 class="film-title">The Dark Knight</h3>
+        </a>
+        <a class="film-preview" href="html/filmi.html#kingdom-of-heaven">
+          <div class="film-image">
+            <img src="slike/kingdom-of-heaven.jpg" width="1000" height="562"
+              alt="" loading="lazy">
+          </div>
+          <span class="film-meta">2005 · Zgodovinska drama</span>
+          <h3 class="film-title">Kingdom of Heaven</h3>
+        </a>
+        <a class="film-preview" href="html/filmi.html#fight-club">
+          <div class="film-image">
+            <img class="fight-club" src="slike/fight-club.jpg" width="900" height="900"
+              alt="" loading="lazy">
+          </div>
+          <span class="film-meta">1999 · Drama</span>
+          <h3 class="film-title">Fight Club</h3>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <button class="footer-mark" type="button" aria-label="Znak WernerBros" data-secret-mark>
+        <img src="slike/wernerbros.svg" width="31" height="30" alt="">
+      </button>
+      <p>WernerBros Studio <span>·</span> Šolski projekt</p>
+      <a class="photo-credit" href="https://unsplash.com/photos/cinema-audience-in-dark-theater-23LET4Hxj_U">Fotografija kina · Jake Hills, Unsplash</a>
+    </div>
+  </footer>
+
+  <dialog class="secret-dialog" aria-labelledby="secret-title" id="secret-dialog">
+    <h2 id="secret-title">Prizor po odjavni špici</h2>
+    <p>Dvorana je prazna. V zadnji vrsti je nekdo pozabil kokice.</p>
+    <form method="dialog"><button class="button">Zapri</button></form>
+  </dialog>
+  <p class="toast" role="status" id="studio-status"></p>
+</body>
+</html>

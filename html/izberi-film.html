@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Izberi film po žanru in času, ki ga imaš na voljo.">
+  <title>Izberi film | WernerBros Studio</title>
+  <link rel="icon" href="../slike/wernerbros.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/studio.js" defer></script>
+  <script src="../js/izberi-film.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../slike/wernerbros.svg" width="45" height="44" alt="">
+        WernerBros Studio
+      </a>
+      <nav aria-label="Glavna navigacija">
+        <a href="../index.html">Domov</a>
+        <a href="filmi.html">Filmi</a>
+        <a href="izberi-film.html" aria-current="page">Izberi film</a>
+        <a href="o-studiu.html">O studiu</a>
+        <a href="izris-znaka.html">O logotipu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page" id="vsebina" tabindex="-1">
+    <header class="page-heading">
+      <h1>Izberi film</h1>
+      <p>Izberi žanr ali vpiši, koliko minut imaš. Brez omejitev dobiš naključen predlog.</p>
+    </header>
+
+    <div class="film-picker">
+      <form class="picker-form" id="izbira-filma" hidden>
+        <div class="picker-field">
+          <label for="zanr">Žanr</label>
+          <select id="zanr" name="zanr">
+            <option value="">Vsi žanri</option>
+            <option value="akcijski-triler">Akcijski triler</option>
+            <option value="zgodovinska-drama">Zgodovinska drama</option>
+            <option value="drama">Drama</option>
+          </select>
+        </div>
+
+        <div class="picker-field">
+          <label for="minute">Čas na voljo v minutah</label>
+          <input id="minute" name="minute" type="number" min="1" step="1" inputmode="numeric" placeholder="Brez omejitve">
+        </div>
+
+        <div class="picker-actions">
+          <button class="button" type="submit">Predlagaj film</button>
+          <button class="button button-secondary" type="reset">Ponastavi</button>
+        </div>
+      </form>
+
+      <section class="picker-results" aria-labelledby="izid-naslov" aria-live="polite" aria-atomic="true">
+        <h2 id="izid-naslov">Filmi v izboru</h2>
+        <p id="brez-filma" hidden>Noben film ne ustreza. Vpiši več minut ali izberi drug žanr.</p>
+        <!-- Žanri in trajanje v minutah so podatki za izbiro filma. -->
+        <ul class="picker-list">
+          <li data-zanri="akcijski-triler" data-minute="152">
+            <a class="picker-film" href="filmi.html#the-dark-knight">
+              <div class="film-image">
+                <img class="batman" src="../slike/batman.jpg" width="528" height="704" alt="">
+              </div>
+              <div>
+                <strong>The Dark Knight</strong>
+                <p>Akcijski triler · <time datetime="PT2H32M">2 h 32 min</time></p>
+              </div>
+            </a>
+          </li>
+          <li data-zanri="zgodovinska-drama drama" data-minute="145">
+            <a class="picker-film" href="filmi.html#kingdom-of-heaven">
+              <div class="film-image">
+                <img src="../slike/kingdom-of-heaven.jpg" width="1000" height="562" alt="">
+              </div>
+              <div>
+                <strong>Kingdom of Heaven</strong>
+                <p>Zgodovinska drama · <time datetime="PT2H25M">2 h 25 min</time></p>
+              </div>
+            </a>
+          </li>
+          <li data-zanri="drama" data-minute="139">
+            <a class="picker-film" href="filmi.html#fight-club">
+              <div class="film-image">
+                <img class="fight-club" src="../slike/fight-club.jpg" width="900" height="900" alt="">
+              </div>
+              <div>
+                <strong>Fight Club</strong>
+                <p>Drama · <time datetime="PT2H19M">2 h 19 min</time></p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <noscript><p>Za izbiro po žanru in času omogoči JavaScript. Opise filmov lahko odpreš s klikom na naslov.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-mark" href="../index.html" aria-label="WernerBros Studio, domov">
+        <img src="../slike/wernerbros.svg" width="31" height="30" alt="">
+      </a>
+      <p>WernerBros Studio <span>·</span> Šolski projekt</p>
+    </div>
+  </footer>
+
+  <p class="toast" role="status" id="studio-status"></p>
+</body>
+</html>
