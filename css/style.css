@@ -1,4 +1,3 @@
-/* Barve, uporabljene na več straneh */
 :root {
   --paper: #f5f1e8;
   --ink: #172238;
@@ -12,7 +11,6 @@
   --gold: #e5bd78;
 }
 
-/* Osnovni slogi */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -46,7 +44,6 @@ h1, h2 {
 
 main { flex: 1; }
 
-/* Gumbi */
 .button.button-secondary {
   border-color: var(--field-border);
   background: transparent;
@@ -80,7 +77,6 @@ main { flex: 1; }
   color: var(--accent);
 }
 
-/* Širina vsebine in povezava za preskok menija */
 .wrap {
   width: min(calc(100% - 3rem), 72rem);
   margin-inline: auto;
@@ -98,7 +94,6 @@ main { flex: 1; }
 
 .skip-link:focus { transform: translateY(0); }
 
-/* Glava in meni */
 .site-header {
   background: var(--nav);
   color: var(--nav-text);
@@ -147,7 +142,6 @@ nav a:hover {
 .site-header :focus-visible,
 .hero :focus-visible { outline-color: var(--gold); }
 
-/* Naslovi podstrani */
 .page {
   padding-block: clamp(2rem, 5.5vw, 4.75rem);
 }
@@ -169,7 +163,6 @@ nav a:hover {
   color: var(--muted);
 }
 
-/* Naslovnica in filmske kartice */
 .hero {
   background: var(--nav);
   color: var(--nav-text);
@@ -347,7 +340,6 @@ nav a:hover {
 
 .text-link:hover { color: var(--ink); }
 
-/* O studiu */
 .studio-intro { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
 
 .studio-copy .button { margin-top: .35rem; }
@@ -370,7 +362,6 @@ nav a:hover {
   border-top: 1px solid var(--line);
 }
 
-/* Izbira filma */
 .film-picker {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -455,7 +446,6 @@ nav a:hover {
   font-size: .875rem;
 }
 
-/* Izris logotipa in primer kode */
 .logo-examples,
 .code-columns {
   display: grid;
@@ -546,7 +536,6 @@ pre {
   tab-size: 2;
 }
 
-/* Noga strani */
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -577,7 +566,6 @@ pre {
   cursor: pointer;
 }
 
-/* Skriti prizor in kino način */
 .secret-dialog {
   width: min(28rem, calc(100% - 2rem));
   padding: 1.5rem;
@@ -618,7 +606,6 @@ pre {
   --nav: #101824;
 }
 
-/* Prikaz na ozkem zaslonu */
 @media (max-width: 680px) {
   .wrap { width: calc(100% - 2rem); }
 
@@ -654,7 +641,6 @@ pre {
   }
 }
 
-/* Manj animacij po nastavitvah brskalnika */
 @media (prefers-reduced-motion: reduce) {
   .film-image img, .toast { transition: none; }
   .drawing-art, .secret-dialog[open] { animation: none; }
