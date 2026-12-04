@@ -1,6 +1,6 @@
 // Poti iz GIMPa. Vsak odsek ima dve kontrolni točki (cp1, cp2) in končno točko (x, y).
 const poti = [
-  { // Zunanji rob
+  {
     barva: "#ffc200",
     zacetek: [20.96, 125.16],
     krivulje: [
@@ -18,7 +18,7 @@ const poti = [
       [99.66, 326.09, 28.54, 231.57, 20.96, 125.16]
     ]
   },
-  { // Notranjost ščita
+  {
     barva: "#0022af",
     zacetek: [44.44, 136.12],
     krivulje: [
@@ -36,7 +36,7 @@ const poti = [
       [115.70, 305.16, 53.65, 226.69, 44.44, 136.12]
     ]
   },
-  { // Črka W
+  {
     barva: "#ffc200",
     zacetek: [70.96, 148.50],
     krivulje: [
@@ -54,7 +54,7 @@ const poti = [
       [101.41, 242.91, 72.63, 162.29, 70.96, 148.50]
     ]
   },
-  { // Črka B
+  {
     barva: "#ffc200",
     zacetek: [213.20, 83.84],
     krivulje: [
@@ -67,7 +67,7 @@ const poti = [
       [212.80, 311.08, 213.20, 83.84, 213.20, 83.84]
     ]
   },
-  { // Zgornja odprtina črke B
+  {
     barva: "#0022af",
     zacetek: [237.01, 110.66],
     krivulje: [
@@ -77,7 +77,7 @@ const poti = [
       [236.88, 175.25, 237.01, 110.66, 237.01, 110.66]
     ]
   },
-  { // Spodnja odprtina črke B
+  {
     barva: "#0022af",
     zacetek: [236.88, 200.45],
     krivulje: [
@@ -88,12 +88,11 @@ const poti = [
   }
 ];
 
-// Prvi izris: Canvas in Bézierjeve krivulje.
 const platno = document.querySelector("#znak-canvas");
 const risanje = platno.getContext("2d");
 const gumbZaTocke = document.querySelector("#tocke");
 const legenda = document.querySelector("#legenda");
-// Platno ima v HTML-ju dvakrat toliko pik kot izvorna risba.
+
 const merilo = 2;
 let prikaziTocke = false;
 
@@ -120,12 +119,10 @@ function narisiZnak() {
 }
 
 function narisiKontrolneTocke() {
-  // Črka W je tretja pot. Konec prvega odseka je začetek drugega.
   const potCrkeW = poti[2];
   const [zacetekX, zacetekY] = potCrkeW.krivulje[0].slice(4);
   const [cp1x, cp1y, cp2x, cp2y, konecX, konecY] = potCrkeW.krivulje[1];
 
-  // Modri pomožni črti povežeta konca odseka s kontrolnima točkama.
   risanje.beginPath();
   risanje.moveTo(zacetekX, zacetekY);
   risanje.lineTo(cp1x, cp1y);
@@ -135,7 +132,6 @@ function narisiKontrolneTocke() {
   risanje.lineWidth = 2;
   risanje.stroke();
 
-  // Oznaka izbrane krivulje.
   risanje.beginPath();
   risanje.moveTo(zacetekX, zacetekY);
   risanje.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, konecX, konecY);
@@ -169,7 +165,6 @@ if (risanje) {
   gumbZaTocke.parentElement.hidden = false;
 }
 
-// Drugi izris: barvamo tri označene poti v HTML-jevi znački SVG.
 const izbirnikBarve = document.querySelector("#svg-barva");
 const potiZaBarvanje = document.querySelectorAll("#znak-svg .svg-accent");
 const gumbZaBarvo = document.querySelector("#svg-ponastavi");
