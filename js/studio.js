@@ -1,11 +1,9 @@
-// Če vtipkaš WERNER zunaj vnosnih polj, se preklopi kino način.
 const obvestilo = document.querySelector("#studio-status");
 const skrivnaBeseda = "werner";
 let zadnjeCrke = "";
 let casovnik;
 
 document.addEventListener("keydown", (dogodek) => {
-  // Bližnjice, ponavljanje tipk in tipkanje v obrazec preskočimo.
   if (dogodek.ctrlKey || dogodek.metaKey || dogodek.altKey || dogodek.repeat || dogodek.isComposing) {
     return;
   }
@@ -36,7 +34,6 @@ document.addEventListener("keydown", (dogodek) => {
   }, 2800);
 });
 
-// Na domači strani pet klikov na znak v nogi odpre skrit prizor.
 const znakVNogi = document.querySelector("[data-secret-mark]");
 
 if (znakVNogi) {
