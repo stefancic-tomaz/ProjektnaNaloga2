@@ -22,7 +22,6 @@ obrazec.addEventListener("submit", (dogodek) => {
   const izbraniZanr = poljeZanr.value;
   const casNaVoljo = poljeMinute.valueAsNumber;
 
-  // Žanri in minute posameznega filma so zapisani v HTML-ju.
   let moznosti = vsiFilmi.filter((film) => {
     const zanriFilma = film.dataset.zanri.split(" ");
     const trajanjeFilma = Number(film.dataset.minute);
@@ -32,7 +31,6 @@ obrazec.addEventListener("submit", (dogodek) => {
     return zanrUstreza && trajanjeUstreza;
   });
 
-  // Če je možnih več filmov, se isti film ne prikaže dvakrat zapored.
   if (moznosti.length > 1) {
     moznosti = moznosti.filter((film) => film !== zadnjiPredlog);
   }
